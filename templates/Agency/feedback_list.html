@@ -1,0 +1,71 @@
+{% extends 'agency/agency_base.html' %}
+
+{% block page_title %}Customer Feedback & Complaints{% endblock %}
+{% block page_subtitle %}Reviews and ratings from completed pickups{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body p-4">
+        {% if feedbacks %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead style="background: #f8f9fa;">
+                    <tr>
+                        <th style="padding: 15px;">Date</th>
+                        <th>Pickup ID</th>
+                        <th>Rating</th>
+                        <th>Complaint</th>
+                        <th>Customer</th>
+                        <th>Worker</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for fb in feedbacks %}
+                    <tr>
+                        <td style="padding: 15px;">{{ fb.created_at|date:"M d, Y" }}</td>
+                        <td>
+                            <a href="{% url 'agency_pickup_detail' fb.pickup.id %}" style="text-decoration: none; font-weight: 600;">
+                                #{{ fb.pickup.id }}
+                            </a>
+                        </td>
+                        <td>
+                            <div class="text-warning" style="font-size: 14px;">
+                                {% for i in "12345"|make_list %}
+                                    {% if forloop.counter <= fb.rating %}
+                                    <i class="fas fa-star"></i>
+                                    {% else %}
+                                    <i class="far fa-star text-muted"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </td>
+                        <td>
+                            {% if fb.comment %}
+                            {{ fb.comment }}
+                            {% else %}
+                            <span class="text-muted font-italic">-</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ fb.pickup.user.full_name|default:fb.pickup.user.username }}</td>
+                        <td>
+                            {% if fb.pickup.worker %}
+                            {{ fb.pickup.worker.name }}
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-comment-slash fa-3x text-muted mb-3"></i>
+            <h5 class="text-muted">No Feedback Yet</h5>
+            <p class="text-muted">Complete more pickups to receive customer ratings.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

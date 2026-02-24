@@ -1,0 +1,186 @@
+{% extends 'user_panel/user_base.html' %}
+{% load static %}
+
+{% block page_title %}Analytics & Reports{% endblock %}
+{% block page_subtitle %}Insights into your garbage collection activity{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <!-- Key Metrics -->
+    <div class="col-md-4">
+        <div class="card stat-card h-100">
+            <div class="d-flex align-items-center mb-3">
+                <div style="background: rgba(46, 204, 113, 0.1); width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                    <i class="fas fa-check-circle" style="color: #2ecc71; font-size: 24px;"></i>
+                </div>
+                <div>
+                    <h3 class="mb-0" style="font-weight: 700; color: #1a1f2e;">{{ completed_pickups_count }}</h3>
+                    <span class="text-muted" style="font-size: 13px; font-weight: 500;">Completed Pickups</span>
+                </div>
+            </div>
+            <div class="progress" style="height: 6px; border-radius: 3px;">
+                <div class="progress-bar bg-success" role="progressbar" style="width: {% widthratio completed_pickups_count total_pickups 100 %}%"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card stat-card h-100">
+            <div class="d-flex align-items-center mb-3">
+                <div style="background: rgba(52, 152, 219, 0.1); width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                    <i class="fas fa-trash" style="color: #3498db; font-size: 24px;"></i>
+                </div>
+                <div>
+                    <h3 class="mb-0" style="font-weight: 700; color: #1a1f2e;">{{ total_pickups }}</h3>
+                    <span class="text-muted" style="font-size: 13px; font-weight: 500;">Total Requests</span>
+                </div>
+            </div>
+            <div class="d-flex align-items-center text-muted" style="font-size: 11px;">
+                <i class="fas fa-chart-line me-1"></i> Lifetime activity
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card stat-card h-100">
+            <div class="d-flex align-items-center mb-3">
+                <div style="background: rgba(241, 196, 15, 0.1); width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                    <i class="fas fa-clock" style="color: #f1c40f; font-size: 24px;"></i>
+                </div>
+                <div>
+                    <h3 class="mb-0" style="font-weight: 700; color: #1a1f2e;">{{ pending_pickups_count }}</h3>
+                    <span class="text-muted" style="font-size: 13px; font-weight: 500;">Pending Requests</span>
+                </div>
+            </div>
+             <div class="progress" style="height: 6px; border-radius: 3px;">
+                <div class="progress-bar bg-warning" role="progressbar" style="width: {% widthratio pending_pickups_count total_pickups 100 %}%"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <!-- Waste Composition Chart -->
+    <div class="col-lg-6 mb-4 mb-lg-0">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <h6 class="card-title mb-4" style="font-weight: 600; color: #1a1f2e;">Waste Type Distribution</h6>
+                <div style="height: 300px; position: relative;">
+                    <canvas id="wasteChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pickup Status Chart -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <h6 class="card-title mb-4" style="font-weight: 600; color: #1a1f2e;">Service Status Overview</h6>
+                <div style="height: 300px; position: relative;">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Monthly Trend Chart -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body p-4">
+                <h6 class="card-title mb-4" style="font-weight: 600; color: #1a1f2e;">Monthly Pickup Activity (Last 6 Months)</h6>
+                <div style="height: 350px;">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Common Chart Options
+    const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } }
+        }
+    };
+
+    // 1. Waste Type Chart (Pie)
+    const ctxWaste = document.getElementById('wasteChart').getContext('2d');
+    new Chart(ctxWaste, {
+        type: 'doughnut',
+        data: {
+            labels: {{ waste_labels|safe }},
+            datasets: [{
+                data: {{ waste_data|safe }},
+                backgroundColor: [
+                    '#2ecc71', '#3498db', '#9b59b6', '#f1c40f', '#e67e22', '#e74c3c'
+                ],
+                borderWidth: 0,
+                hoverOffset: 4
+            }]
+        },
+        options: {
+            ...commonOptions,
+            cutout: '60%'
+        }
+    });
+
+    // 2. Status Chart (Pie)
+    const ctxStatus = document.getElementById('statusChart').getContext('2d');
+    new Chart(ctxStatus, {
+        type: 'pie',
+        data: {
+            labels: {{ status_labels|safe }},
+            datasets: [{
+                data: {{ status_data|safe }},
+                backgroundColor: [
+                    '#f1c40f', '#3498db', '#e67e22', '#2ecc71', '#e74c3c'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: commonOptions
+    });
+
+    // 3. Trend Chart (Bar)
+    const ctxTrend = document.getElementById('trendChart').getContext('2d');
+    new Chart(ctxTrend, {
+        type: 'bar',
+        data: {
+            labels: {{ monthly_labels|safe }},
+            datasets: [{
+                label: 'Pickups',
+                data: {{ monthly_data|safe }},
+                backgroundColor: '#34495e',
+                borderRadius: 4,
+                barThickness: 30
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { borderDash: [2, 4], color: '#f0f0f0' },
+                    ticks: { precision: 0 }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

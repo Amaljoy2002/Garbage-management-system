@@ -1,0 +1,198 @@
+{% extends 'custom_admin/admin_base.html' %}
+
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Here's what's happening with your system today.{% endblock %}
+
+{% block content %}
+<!-- Stats Grid -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-lg-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p style="color: #666; font-size: 13px; margin-bottom: 8px; font-weight: 500;">Approved Agencies</p>
+                    <h2 style="font-size: 32px; font-weight: 700; margin: 0; color: #1a1f2e;">{{ approved_agencies|default:0 }}</h2>
+                </div>
+                <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #7cba27 0%, #5a9a1a 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-building" style="color: #fff; font-size: 20px;"></i>
+                </div>
+            </div>
+            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #f0f0f0;">
+                <span style="color: #7cba27; font-size: 12px; font-weight: 600;"><i class="fas fa-arrow-up me-1"></i> Active</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-lg-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p style="color: #666; font-size: 13px; margin-bottom: 8px; font-weight: 500;">Pending Approvals</p>
+                    <h2 style="font-size: 32px; font-weight: 700; margin: 0; color: #1a1f2e;">{{ pending_agencies|default:0 }}</h2>
+                </div>
+                <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-clock" style="color: #fff; font-size: 20px;"></i>
+                </div>
+            </div>
+            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #f0f0f0;">
+                <span style="color: #ffa500; font-size: 12px; font-weight: 600;"><i class="fas fa-exclamation-circle me-1"></i> Needs Review</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-lg-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p style="color: #666; font-size: 13px; margin-bottom: 8px; font-weight: 500;">Total Users</p>
+                    <h2 style="font-size: 32px; font-weight: 700; margin: 0; color: #1a1f2e;">{{ total_users|default:0 }}</h2>
+                </div>
+                <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-users" style="color: #fff; font-size: 20px;"></i>
+                </div>
+            </div>
+            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #f0f0f0;">
+                <span style="color: #17a2b8; font-size: 12px; font-weight: 600;"><i class="fas fa-user-check me-1"></i> Registered</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-lg-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p style="color: #666; font-size: 13px; margin-bottom: 8px; font-weight: 500;">Service Areas</p>
+                    <h2 style="font-size: 32px; font-weight: 700; margin: 0; color: #1a1f2e;">{{ total_areas|default:0 }}</h2>
+                </div>
+                <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-map-marked-alt" style="color: #fff; font-size: 20px;"></i>
+                </div>
+            </div>
+            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #f0f0f0;">
+                <span style="color: #6f42c1; font-size: 12px; font-weight: 600;"><i class="fas fa-globe me-1"></i> Coverage</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Content Grid -->
+<div class="row g-4">
+    <!-- Quick Actions -->
+    <div class="col-xl-4">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <h6 style="font-weight: 600; color: #1a1f2e; margin-bottom: 20px;">
+                    <i class="fas fa-bolt me-2" style="color: #7cba27;"></i> Quick Actions
+                </h6>
+                <div class="d-grid gap-3">
+                    <a href="{% url 'admin_agencies_list' %}?status=pending" style="display: flex; align-items: center; gap: 15px; padding: 15px; background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%); border-radius: 12px; text-decoration: none; transition: transform 0.2s;">
+                        <div style="width: 45px; height: 45px; background: #ffa500; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-hourglass-half" style="color: #fff;"></i>
+                        </div>
+                        <div>
+                            <p style="margin: 0; font-weight: 600; color: #1a1f2e; font-size: 14px;">Review Pending</p>
+                            <small style="color: #666;">{{ pending_agencies|default:0 }} agencies waiting</small>
+                        </div>
+                    </a>
+                    
+                    <a href="{% url 'admin_agencies_list' %}" style="display: flex; align-items: center; gap: 15px; padding: 15px; background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-radius: 12px; text-decoration: none; transition: transform 0.2s;">
+                        <div style="width: 45px; height: 45px; background: #7cba27; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-building" style="color: #fff;"></i>
+                        </div>
+                        <div>
+                            <p style="margin: 0; font-weight: 600; color: #1a1f2e; font-size: 14px;">Manage Agencies</p>
+                            <small style="color: #666;">View all agencies</small>
+                        </div>
+                    </a>
+                    
+                    <a href="{% url 'admin_add_area' %}" style="display: flex; align-items: center; gap: 15px; padding: 15px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 12px; text-decoration: none; transition: transform 0.2s;">
+                        <div style="width: 45px; height: 45px; background: #17a2b8; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-plus" style="color: #fff;"></i>
+                        </div>
+                        <div>
+                            <p style="margin: 0; font-weight: 600; color: #1a1f2e; font-size: 14px;">Add New Area</p>
+                            <small style="color: #666;">Create service zone</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- System Overview -->
+    <div class="col-xl-8">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h6 style="font-weight: 600; color: #1a1f2e; margin: 0;">
+                        <i class="fas fa-chart-pie me-2" style="color: #7cba27;"></i> System Overview
+                    </h6>
+                    <a href="{% url 'admin_agencies_list' %}" style="font-size: 13px; color: #7cba27; text-decoration: none; font-weight: 500;">View All <i class="fas fa-arrow-right ms-1"></i></a>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-borderless">
+                        <thead>
+                            <tr style="border-bottom: 1px solid #f0f0f0;">
+                                <th style="padding: 12px 0;">Metric</th>
+                                <th style="padding: 12px 0;">Count</th>
+                                <th style="padding: 12px 0;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #f8f9fa;">
+                                <td style="padding: 15px 0;">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div style="width: 35px; height: 35px; background: #e8f5e9; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-building" style="color: #7cba27; font-size: 14px;"></i>
+                                        </div>
+                                        <span style="font-weight: 500;">Total Agencies</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 15px 0; font-weight: 600;">{{ total_agencies|default:0 }}</td>
+                                <td style="padding: 15px 0;"><span class="badge" style="background: #e8f5e9; color: #7cba27; padding: 6px 12px; border-radius: 20px; font-weight: 500;">Active</span></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f8f9fa;">
+                                <td style="padding: 15px 0;">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div style="width: 35px; height: 35px; background: #fff3cd; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-clock" style="color: #ffa500; font-size: 14px;"></i>
+                                        </div>
+                                        <span style="font-weight: 500;">Pending Approvals</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 15px 0; font-weight: 600;">{{ pending_agencies|default:0 }}</td>
+                                <td style="padding: 15px 0;"><span class="badge" style="background: #fff3cd; color: #ffa500; padding: 6px 12px; border-radius: 20px; font-weight: 500;">Pending</span></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f8f9fa;">
+                                <td style="padding: 15px 0;">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div style="width: 35px; height: 35px; background: #e3f2fd; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-users" style="color: #17a2b8; font-size: 14px;"></i>
+                                        </div>
+                                        <span style="font-weight: 500;">Registered Users</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 15px 0; font-weight: 600;">{{ total_users|default:0 }}</td>
+                                <td style="padding: 15px 0;"><span class="badge" style="background: #e3f2fd; color: #17a2b8; padding: 6px 12px; border-radius: 20px; font-weight: 500;">Growing</span></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 15px 0;">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div style="width: 35px; height: 35px; background: #f3e5f5; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-map-marked-alt" style="color: #6f42c1; font-size: 14px;"></i>
+                                        </div>
+                                        <span style="font-weight: 500;">Service Areas</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 15px 0; font-weight: 600;">{{ total_areas|default:0 }}</td>
+                                <td style="padding: 15px 0;"><span class="badge" style="background: #f3e5f5; color: #6f42c1; padding: 6px 12px; border-radius: 20px; font-weight: 500;">Coverage</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

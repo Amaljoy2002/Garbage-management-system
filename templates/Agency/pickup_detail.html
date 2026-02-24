@@ -1,0 +1,101 @@
+{% extends 'agency/agency_base.html' %}
+
+{% block page_title %}Pickup #{{ pickup.id }}{% endblock %}
+{% block page_subtitle %}Request Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 style="margin: 0; font-weight: 600;">Pickup Request #{{ pickup.id }}</h5>
+                    {% if pickup.status == 'PENDING' %}<span class="badge bg-warning text-dark" style="font-size: 14px; padding: 8px 15px;">Pending</span>
+                    {% elif pickup.status == 'SCHEDULED' %}<span class="badge bg-info" style="font-size: 14px; padding: 8px 15px;">Scheduled</span>
+                    {% elif pickup.status == 'IN_PROGRESS' %}<span class="badge bg-primary" style="font-size: 14px; padding: 8px 15px;">In Progress</span>
+                    {% elif pickup.status == 'COMPLETED' %}<span class="badge bg-success" style="font-size: 14px; padding: 8px 15px;">Completed</span>
+                    {% else %}<span class="badge bg-secondary" style="font-size: 14px; padding: 8px 15px;">{{ pickup.status }}</span>{% endif %}
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Requested By</label>
+                        <p class="mb-0"><strong>{{ pickup.user.full_name|default:pickup.user.username }}</strong></p>
+                        <small class="text-muted">{{ pickup.user.phone }} | {{ pickup.user.email }}</small>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Area</label>
+                        <p class="mb-0"><strong>{{ pickup.area.name }}, {{ pickup.area.city }}</strong></p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Waste Type</label>
+                        <p class="mb-0"><strong>{{ pickup.get_waste_type_display }}</strong></p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Requested On</label>
+                        <p class="mb-0"><strong>{{ pickup.created_at|date:"M d, Y H:i" }}</strong></p>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Pickup Address</label>
+                        <p class="mb-0"><strong>{{ pickup.address }}</strong></p>
+                    </div>
+                    {% if pickup.description %}
+                    <div class="col-12 mb-3">
+                        <label class="text-muted small">Description</label>
+                        <p class="mb-0">{{ pickup.description }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body p-4">
+                {% if pickup.scheduled_date %}
+                <h6 style="font-weight: 600; margin-bottom: 20px;">Schedule Details</h6>
+                <div class="mb-3">
+                    <label class="text-muted small">Scheduled Date</label>
+                    <p class="mb-0"><strong>{{ pickup.scheduled_date|date:"M d, Y" }}</strong></p>
+                </div>
+                <div class="mb-3">
+                    <label class="text-muted small">Scheduled Time</label>
+                    <p class="mb-0"><strong>{{ pickup.scheduled_time|time:"h:i A" }}</strong></p>
+                </div>
+                {% if pickup.worker %}
+                <div class="mb-3">
+                    <label class="text-muted small">Assigned Worker</label>
+                    <p class="mb-0"><strong>{{ pickup.worker.name }}</strong></p>
+                </div>
+                {% endif %}
+                <hr>
+                {% endif %}
+                <h6 style="font-weight: 600; margin-bottom: 20px;">Payment Details</h6>
+                <div class="mb-3">
+                    <label class="text-muted small">Payment Status</label>
+                    <p class="mb-0">
+                        {% if pickup.payment_status == 'PAID' %}
+                        <span class="badge bg-success" style="font-size: 100%;">Paid</span> 
+                        {% if pickup.amount %}<span class="text-dark fw-bold ms-2">₹{{ pickup.amount }}</span>{% endif %}
+                        {% else %}
+                        <span class="badge bg-danger" style="font-size: 100%;">Unpaid</span>
+                        {% if pickup.amount %}<span class="text-muted ms-2">Due: ₹{{ pickup.amount }}</span>{% endif %}
+                        {% endif %}
+                    </p>
+                </div>
+                <hr>
+                <h6 style="font-weight: 600; margin-bottom: 20px;">Actions</h6>
+                <div class="d-grid gap-2">
+                    {% if pickup.status == 'PENDING' %}
+                    <a href="{% url 'agency_update_pickup' pickup.id %}" class="btn btn-info"><i class="fas fa-calendar me-2"></i> Schedule Pickup</a>
+                    {% endif %}
+                    <a href="{% url 'agency_pickups' %}" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i> Back to List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

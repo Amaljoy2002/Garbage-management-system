@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} About || Wostin || Wostin HTML Template For Business {% endblock %}
+
+{% block content %}
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header-bg" style="background-image: url({% static 'assets/images/backgrounds/page-header-bg.jpg' %})">
+    </div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><span>/</span></li>
+                <li>About</li>
+            </ul>
+            <h2>About Us</h2>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<!--About Page Start-->
+<section class="about-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-6">
+                <div class="about-page__left">
+                    <div class="about-page__img-box">
+                        <div class="about-page__img">
+                            <img src="{% static 'assets/images/resources/about-page-img-1.jpg' %}" alt="">
+                        </div>
+                        <div class="about-page__call">
+                            <div class="about-page__call-icon">
+                                <span class="icon-phone-ringing"></span>
+                            </div>
+                            <div class="about-page__call-content">
+                                <p class="about-page__call-sub-title">Have Waste/Pickup?</p>
+                                <h3 class="about-page__call-number"><a href="tel:12463330088">+ 1- (246) 333-0088</a>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-6">
+                <div class="about-page__right">
+                    <div class="section-title text-left">
+                        <span class="section-title__tagline">Get to Know About Us</span>
+                        <h2 class="section-title__title">Solid Waste Management & Recycling Services</h2>
+                    </div>
+                    <p class="about-page__text-1">Aenean sed sapien venenatis, blandit nulla in, lacinia risus.
+                        Suspendisse potenti.
+                        Donec dictum blandit nibh.</p>
+                    <p class="about-page__text-2">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                        eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+                        nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    <div class="about-page__progress">
+                        <div class="about-page__progress-single">
+                            <h4 class="about-page__progress-title">Recycling Service</h4>
+                            <div class="bar">
+                                <div class="bar-inner count-bar" data-percent="88%">
+                                    <div class="count-text">88%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="about-page__progress-single">
+                            <h4 class="about-page__progress-title">Waste Management</h4>
+                            <div class="bar mar-b-0">
+                                <div class="bar-inner count-bar" data-percent="60%">
+                                    <div class="count-text">60%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--About Page End-->
+{% endblock %}

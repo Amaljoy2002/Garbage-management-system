@@ -1,0 +1,75 @@
+{% extends 'agency/agency_base.html' %}
+
+{% block page_title %}Pickup Requests{% endblock %}
+{% block page_subtitle %}Manage garbage collection requests{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="filter-group">
+                <a href="?status=all" class="btn {% if status_filter == 'all' %}btn-active{% else %}btn-white border{% endif %}">All</a>
+                <a href="?status=pending" class="btn {% if status_filter == 'pending' %}btn-active{% else %}btn-white border{% endif %}">Pending</a>
+                <a href="?status=scheduled" class="btn {% if status_filter == 'scheduled' %}btn-active{% else %}btn-white border{% endif %}">Scheduled</a>
+                <a href="?status=completed" class="btn {% if status_filter == 'completed' %}btn-active{% else %}btn-white border{% endif %}">Completed</a>
+            </div>
+        </div>
+        
+        {% if pickups %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead style="background: #f8f9fa;">
+                    <tr>
+                        <th style="padding: 15px;">ID</th>
+                        <th>User</th>
+                        <th>Area</th>
+                        <th>Waste Type</th>
+                        <th>Scheduled</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pickup in pickups %}
+                    <tr>
+                        <td style="padding: 15px;"><strong>#{{ pickup.id }}</strong></td>
+                        <td>{{ pickup.user.full_name|default:pickup.user.username }}<br><small class="text-muted">{{ pickup.user.phone }}</small></td>
+                        <td>{{ pickup.area.name }}</td>
+                        <td><span class="badge bg-secondary">{{ pickup.get_waste_type_display }}</span></td>
+                        <td>{% if pickup.scheduled_date %}{{ pickup.scheduled_date|date:"M d, Y" }}<br><small>{{ pickup.scheduled_time|time:"h:i A" }}</small>{% else %}-{% endif %}</td>
+                        <td>
+                            {% if pickup.status == 'PENDING' %}<span class="badge bg-warning text-dark">Pending</span>
+                            {% elif pickup.status == 'SCHEDULED' %}<span class="badge bg-info">Scheduled</span>
+                            {% elif pickup.status == 'IN_PROGRESS' %}<span class="badge bg-primary">In Progress</span>
+                            {% elif pickup.status == 'COMPLETED' %}<span class="badge bg-success">Completed</span>
+                            {% else %}<span class="badge bg-secondary">{{ pickup.status }}</span>{% endif %}
+                        </td>
+                        <td>
+                            {% if pickup.payment_status == 'PAID' %}
+                            <span class="badge bg-success">Paid</span> <small class="text-muted">₹{{ pickup.amount }}</small>
+                            {% else %}
+                            <span class="badge bg-secondary">Pending</span> {% if pickup.amount %}<small class="text-muted">₹{{ pickup.amount }}</small>{% endif %}
+                            {% endif %}
+                        </td>
+                        <td class="action-col">
+                            <a href="{% url 'agency_pickup_detail' pickup.id %}" class="btn-action btn-action-view">View</a>
+                            {% if pickup.status != 'COMPLETED' %}
+                            <a href="{% url 'agency_update_pickup' pickup.id %}" class="btn-action btn-action-edit">Edit</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+            <h5 class="text-muted">No Pickup Requests</h5>
+            <p class="text-muted">No pickup requests matching your filter.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'custom_admin/admin_base.html' %}
+{% block title %}{{ agency.agency_name }}{% endblock %}
+{% block content %}
+<section style="background: linear-gradient(135deg, #1e2a38 0%, #2c3e50 100%); padding: 25px 0;">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div><h4 style="color: #fff; margin: 0;">Agency Details</h4><p style="color: rgba(255,255,255,0.7); margin: 0;">{{ agency.agency_name }}</p></div>
+        <a href="{% url 'admin_agencies_list' %}" class="btn btn-light btn-sm"><i class="fas fa-arrow-left me-1"></i> Back</a>
+    </div>
+</section>
+<section style="padding: 40px 0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 2px 15px rgba(0,0,0,0.05);">
+                    <div class="card-body" style="padding: 30px;">
+                        <div class="d-flex justify-content-between mb-4">
+                            <div><h4>{{ agency.agency_name }}</h4><p class="text-muted">Reg. No: {{ agency.registration_number }}</p></div>
+                            {% if agency.status == 'PENDING' %}<span class="badge bg-warning text-dark" style="height: fit-content; padding: 8px 15px;">Pending</span>
+                            {% elif agency.status == 'APPROVED' %}<span class="badge bg-success" style="height: fit-content; padding: 8px 15px;">Approved</span>
+                            {% else %}<span class="badge bg-danger" style="height: fit-content; padding: 8px 15px;">Rejected</span>{% endif %}
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6 mb-3"><label class="text-muted small">Contact Person</label><p><strong>{{ agency.contact_person }}</strong></p></div>
+                            <div class="col-md-6 mb-3"><label class="text-muted small">Email</label><p><strong>{{ agency.contact_email }}</strong></p></div>
+                            <div class="col-md-6 mb-3"><label class="text-muted small">Phone</label><p><strong>{{ agency.contact_phone }}</strong></p></div>
+                            <div class="col-12 mb-3"><label class="text-muted small">Address</label><p><strong>{{ agency.office_address }}</strong></p></div>
+                        </div>
+                        {% if agency.status == 'APPROVED' %}
+                        <hr><h6>Assigned Areas</h6>
+                        {% if agency.assigned_areas.all %}
+                        <div class="d-flex flex-wrap gap-2">{% for area in agency.assigned_areas.all %}<span class="badge bg-info" style="padding: 8px 12px;">{{ area.name }}, {{ area.city }}</span>{% endfor %}</div>
+                        {% else %}<p class="text-muted">No areas assigned.</p>{% endif %}
+                        <!-- <a href="{% url 'admin_assign_areas' agency.id %}" class="btn btn-primary mt-3"><i class="fas fa-edit me-1"></i> Manage Areas</a> -->
+                        {% endif %}
+                        {% if agency.status == 'REJECTED' and agency.rejection_reason %}<hr><div class="alert alert-danger"><strong>Rejection Reason:</strong> {{ agency.rejection_reason }}</div>{% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 2px 15px rgba(0,0,0,0.05);">
+                    <div class="card-body" style="padding: 25px;">
+                        <h6 style="font-weight: 600; margin-bottom: 20px;">Actions</h6>
+                        <div class="d-grid gap-2">
+                            {% if agency.status == 'PENDING' %}
+                            <a href="{% url 'admin_approve_agency' agency.id %}" class="btn btn-success" onclick="return confirm('Approve?')"><i class="fas fa-check me-2"></i> Approve</a>
+                            <a href="{% url 'admin_reject_agency' agency.id %}" class="btn btn-danger"><i class="fas fa-times me-2"></i> Reject</a>
+                            {% elif agency.status == 'APPROVED' %}
+                            <a href="{% url 'admin_assign_areas' agency.id %}" class="btn btn-info"><i class="fas fa-map-marker-alt me-2"></i> Assign Areas</a>
+                            {% endif %}
+                            <a href="{% url 'admin_agencies_list' %}" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i> Back</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

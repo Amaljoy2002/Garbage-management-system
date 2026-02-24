@@ -1,0 +1,67 @@
+{% extends 'custom_admin/admin_base.html' %}
+{% block title %}Complaint Details{% endblock %}
+{% block content %}
+<section style="background: linear-gradient(135deg, #1e2a38 0%, #2c3e50 100%); padding: 25px 0;">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div><h4 style="color: #fff; margin: 0;">Complaint #{{ complaint.id }}</h4><p style="color: rgba(255,255,255,0.7); margin: 0;">{{ complaint.subject }}</p></div>
+        <a href="{% url 'admin_complaints_list' %}" class="btn btn-light btn-sm"><i class="fas fa-arrow-left me-1"></i> Back</a>
+    </div>
+</section>
+<section style="padding: 40px 0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card mb-4" style="border: none; border-radius: 10px; box-shadow: 0 2px 15px rgba(0,0,0,0.05);">
+                    <div class="card-body" style="padding: 30px;">
+                        <h5 class="card-title mb-3">Description</h5>
+                        <p class="card-text" style="line-height: 1.6; color: #555;">{{ complaint.description }}</p>
+                        <hr>
+                        <div class="d-flex justify-content-between text-muted small">
+                            <span>Submitted by: <strong>{{ complaint.user.username }}</strong></span>
+                            <span>Date: {{ complaint.created_at|date:"M d, Y H:i" }}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 2px 15px rgba(0,0,0,0.05);">
+                    <div class="card-header bg-white py-3">
+                        <h6 class="mb-0 fw-bold">Resolution & Response</h6>
+                    </div>
+                    <div class="card-body" style="padding: 30px;">
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Status</label>
+                                <select name="status" class="form-select">
+                                    <option value="PENDING" {% if complaint.status == 'PENDING' %}selected{% endif %}>Pending</option>
+                                    <option value="IN_PROGRESS" {% if complaint.status == 'IN_PROGRESS' %}selected{% endif %}>In Progress</option>
+                                    <option value="RESOLVED" {% if complaint.status == 'RESOLVED' %}selected{% endif %}>Resolved</option>
+                                    <option value="REJECTED" {% if complaint.status == 'REJECTED' %}selected{% endif %}>Rejected</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Admin Response</label>
+                                <textarea name="response" class="form-control" rows="5" placeholder="Enter resolution details or response to user...">{{ complaint.admin_response }}</textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane me-2"></i> Update Ticket</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 2px 15px rgba(0,0,0,0.05);">
+                    <div class="card-body" style="padding: 25px;">
+                        <h6 class="fw-bold mb-3">User Details</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2"><small class="text-muted">Name</small><br><strong>{{ complaint.user.full_name|default:complaint.user.username }}</strong></li>
+                            <li class="mb-2"><small class="text-muted">Email</small><br>{{ complaint.user.email }}</li>
+                            <li><small class="text-muted">Phone</small><br>{{ complaint.user.phone|default:"-" }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

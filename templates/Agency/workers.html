@@ -1,0 +1,90 @@
+{% extends 'agency/agency_base.html' %}
+
+{% block page_title %}Workers{% endblock %}
+{% block page_subtitle %}Manage your garbage collection team{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h6 style="font-weight: 600; color: #1a1f2e; margin: 0;">
+                <i class="fas fa-users me-2" style="color: #38ada9;"></i> Team Members
+            </h6>
+            <a href="{% url 'agency_add_worker' %}" class="btn-primary-custom">
+                <i class="fas fa-plus"></i> Add Worker
+            </a>
+        </div>
+        
+        {% if workers %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead style="background: #f8f9fa;">
+                    <tr>
+                        <th style="padding: 15px;">Name</th>
+                        <th>Phone</th>
+                        <th>Assigned Area</th>
+                        <th class="text-center">Pending</th>
+                        <th class="text-center">Completed</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for worker in workers %}
+                    <tr>
+                        <td style="padding: 15px;">
+                            <div class="d-flex align-items-center gap-3">
+                                <div style="width: 40px; height: 40px; background: #1e3799; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600;">
+                                    {{ worker.name|slice:":1"|upper }}
+                                </div>
+                                <div>
+                                    <strong>{{ worker.name }}</strong><br>
+                                    <small class="text-muted">{{ worker.email|default:"-" }}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{ worker.phone }}</td>
+                        <td>{{ worker.assigned_area.name|default:"Not Assigned" }}</td>
+                        <td class="text-center">
+                            {% if worker.pending_count > 0 %}
+                            <span class="badge bg-warning text-dark">{{ worker.pending_count }}</span>
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            {% if worker.completed_count > 0 %}
+                            <span class="badge bg-success">{{ worker.completed_count }}</span>
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if worker.is_active %}
+                            <span class="badge bg-success">Active</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td class="action-col">
+                            <a href="{% url 'agency_edit_worker' worker.id %}" class="btn-action btn-action-edit">Edit</a>
+                            <a href="{% url 'agency_delete_worker' worker.id %}" class="btn-action btn-action-delete" onclick="return confirm('Delete this worker?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-users fa-4x text-muted mb-3"></i>
+            <h5 class="text-muted">No Workers Added</h5>
+            <p class="text-muted">Start by adding workers to your team.</p>
+            <a href="{% url 'agency_add_worker' %}" class="btn-primary-custom">
+                <i class="fas fa-plus"></i> Add First Worker
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'user_panel/user_base.html' %}
+
+{% block page_title %}My Reviews{% endblock %}
+{% block page_subtitle %}Your submitted feedback{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body p-4">
+        {% if reviews %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead style="background: #f8f9fa;">
+                    <tr>
+                        <th style="padding: 15px;">Date</th>
+                        <th>Pickup ID</th>
+                        <th>Rating</th>
+                        <th>Your Comment</th>
+                        <th>Agency</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for fb in reviews %}
+                    <tr>
+                        <td style="padding: 15px;">{{ fb.created_at|date:"M d, Y" }}</td>
+                        <td>
+                            <span class="badge bg-light text-dark">#{{ fb.pickup.id }}</span>
+                        </td>
+                        <td>
+                            <div class="text-warning" style="font-size: 14px;">
+                                {% for i in "12345"|make_list %}
+                                    {% if forloop.counter <= fb.rating %}
+                                    <i class="fas fa-star"></i>
+                                    {% else %}
+                                    <i class="far fa-star text-muted"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </td>
+                        <td style="max-width: 300px;">
+                            {{ fb.comment|default:"-" }}
+                        </td>
+                        <td>
+                            {% if fb.pickup.agency %}
+                            {{ fb.pickup.agency.agency_name }}
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-comment-slash fa-3x text-muted mb-3"></i>
+            <h5 class="text-muted">No Reviews Yet</h5>
+            <p class="text-muted">You haven't submitted any reviews.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

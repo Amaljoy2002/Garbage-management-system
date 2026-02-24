@@ -1,0 +1,97 @@
+{% extends 'user_panel/user_base.html' %}
+
+{% block page_title %}My Requests{% endblock %}
+{% block page_subtitle %}Track your garbage collection history{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h6 style="font-weight: 600; color: #1a1f2e; margin: 0;">
+                <i class="fas fa-list-ul me-2" style="color: #e67e22;"></i> All Requests
+            </h6>
+        </div>
+        
+        {% if requests %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead style="background: #f8f9fa;">
+                    <tr>
+                        <th style="padding: 15px;">ID</th>
+                        <th>Waste Type</th>
+                        <th>Address</th>
+                        <th>Scheduled For</th>
+                        <th>Status</th>
+                        <th>Assigned Agency</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for req in requests %}
+                    <tr>
+                        <td style="padding: 15px;"><strong>#{{ req.id }}</strong></td>
+                        <td>{{ req.get_waste_type_display }}</td>
+                        <td>{{ req.address|truncatechars:30 }}</td>
+                        <td>
+                            {% if req.scheduled_date %}
+                            {{ req.scheduled_date|date:"M d, Y" }} <br>
+                            <small class="text-muted">{{ req.scheduled_time|time:"h:i A" }}</small>
+                            {% else %}-{% endif %}
+                        </td>
+                        <td>
+                            {% if req.status == 'PENDING' %}<span class="badge bg-warning text-dark">Pending</span>
+                            {% elif req.status == 'SCHEDULED' %}<span class="badge bg-info">Scheduled</span>
+                            {% elif req.status == 'IN_PROGRESS' %}<span class="badge bg-primary">In Progress</span>
+                            {% elif req.status == 'COMPLETED' %}<span class="badge bg-success">Completed</span>
+                            {% else %}<span class="badge bg-secondary">{{ req.status }}</span>{% endif %}
+                        </td>
+                        <td>
+                            {% if req.agency %}
+                            {{ req.agency.agency_name }}
+                            {% else %}
+                            <span class="text-muted font-italic">Pending Allocation</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if req.payment_status == 'PENDING' %}
+                                {% if req.amount %}
+                                <a href="{% url 'user_pay_pickup' req.id %}" class="btn btn-sm btn-success" style="font-size: 13px;">
+                                    <i class="fas fa-credit-card me-1"></i> Pay ₹{{ req.amount }}
+                                </a>
+                                {% else %}
+                                <span class="badge bg-warning text-dark">Waiting for Quote</span>
+                                {% endif %}
+                            {% elif req.payment_status == 'PAID' %}
+                            <span class="badge bg-success"><i class="fas fa-check me-1"></i> PAID</span>
+                            {% endif %}
+                            
+                            {% if req.status == 'COMPLETED' %}
+                                {% if not req.feedback %}
+                                <a href="{% url 'user_submit_feedback' req.id %}" class="btn btn-sm btn-outline-primary ms-1" style="font-size: 13px;">
+                                    <i class="fas fa-star me-1"></i> Review
+                                </a>
+                                {% else %}
+                                <span class="badge bg-light text-dark border ms-1">
+                                    <i class="fas fa-star text-warning"></i> {{ req.feedback.rating }}
+                                </span>
+                                {% endif %}
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+            <h5 class="text-muted">No Requests Found</h5>
+            <p class="text-muted">You haven't made any pickup requests yet.</p>
+            <a href="{% url 'user_request_pickup' %}" class="btn btn-primary" style="background: #e67e22; border: none;">
+                <i class="fas fa-plus me-2"></i> Create New Request
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

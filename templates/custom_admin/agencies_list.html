@@ -1,0 +1,59 @@
+{% extends 'custom_admin/admin_base.html' %}
+{% block title %}Manage Agencies{% endblock %}
+{% block content %}
+<section style="background: linear-gradient(135deg, #1e2a38 0%, #2c3e50 100%); padding: 25px 0;">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div><h4 style="color: #fff; margin: 0;">Manage Agencies</h4><p style="color: rgba(255,255,255,0.7); margin: 0;">Register, approve, and oversee waste management agencies</p></div>
+    </div>
+</section>
+<section style="padding: 40px 0;">
+    <div class="container">
+        <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 2px 15px rgba(0,0,0,0.05);">
+            <div class="card-body" style="padding: 30px;">
+                <div class="row mb-3">
+                    <div class="col-md-6"><h5 class="card-title">All Agencies</h5></div>
+                    <div class="col-md-6 text-end">
+                        <div class="btn-group" role="group">
+                            <a href="?status=all" class="btn btn-outline-secondary btn-sm {% if status_filter == 'all' %}active{% endif %}">All</a>
+                            <a href="?status=pending" class="btn btn-outline-warning btn-sm {% if status_filter == 'pending' %}active{% endif %}">Pending</a>
+                            <a href="?status=approved" class="btn btn-outline-success btn-sm {% if status_filter == 'approved' %}active{% endif %}">Approved</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Agency Name</th>
+                                <th>Reg. Number</th>
+                                <th>Contact Person</th>
+                                <th>Status</th>
+                                <th class="text-end" style="padding-right: 25px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for agency in agencies %}
+                            <tr>
+                                <td><strong>{{ agency.agency_name }}</strong><div class="small text-muted">{{ agency.contact_email }}</div></td>
+                                <td>{{ agency.registration_number }}</td>
+                                <td>{{ agency.contact_person }}</td>
+                                <td>
+                                    {% if agency.status == 'PENDING' %}<span class="badge bg-warning text-dark">Pending Approval</span>
+                                    {% elif agency.status == 'APPROVED' %}<span class="badge bg-success">Active</span>
+                                    {% else %}<span class="badge bg-danger">Rejected</span>{% endif %}
+                                </td>
+                                <td class="text-end" style="padding-right: 25px;">
+                                    <a href="{% url 'admin_agency_detail' agency.id %}" class="btn btn-sm btn-primary">View</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="5" class="text-center py-4 text-muted">No agencies found.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

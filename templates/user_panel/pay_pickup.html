@@ -1,0 +1,143 @@
+{% extends 'user_panel/user_base.html' %}
+
+{% block page_title %}Secure Payment{% endblock %}
+{% block page_subtitle %}Complete payment for Pickup #{{ pickup.id }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-lg">
+            <div class="card-header bg-transparent border-0 pt-4 pb-0 text-center">
+                <div class="mb-3">
+                    <i class="fas fa-lock fa-2x text-primary"></i>
+                </div>
+                <h5 class="mb-0">Payment Gateway</h5>
+                <small class="text-muted">Secure transaction</small>
+            </div>
+            <div class="card-body p-4">
+                <div class="text-center mb-4 p-3 bg-light rounded">
+                    <small class="text-uppercase text-muted fw-bold" style="font-size: 11px;">Amount to Pay</small>
+                    <h2 class="mb-0 text-primary">₹{{ pickup.amount }}</h2>
+                </div>
+                
+                <!-- Payment Method Tabs -->
+                <ul class="nav nav-pills nav-fill mb-4" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="pills-card-tab" data-bs-toggle="pill" data-bs-target="#pills-card" type="button" role="tab" aria-selected="true"><i class="far fa-credit-card me-2"></i>Card</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-upi-tab" data-bs-toggle="pill" data-bs-target="#pills-upi" type="button" role="tab" aria-selected="false"><i class="fas fa-mobile-alt me-2"></i>UPI</button>
+                    </li>
+                </ul>
+
+                <form method="POST" id="paymentForm">
+                    {% csrf_token %}
+                    <div class="tab-content" id="pills-tabContent">
+                        
+                        <!-- Card Payment Section -->
+                        <div class="tab-pane fade show active" id="pills-card" role="tabpanel">
+                            <div class="mb-3">
+                                <label class="form-label small text-muted">Card Number</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0"><i class="far fa-credit-card"></i></span>
+                                    <input type="text" class="form-control border-start-0 count-input" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <label class="form-label small text-muted">Expiration</label>
+                                    <input type="text" class="form-control count-input" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <label class="form-label small text-muted">CVV</label>
+                                    <input type="password" class="form-control count-input" placeholder="123" maxlength="3" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label small text-muted">Card Holder Name</label>
+                                <input type="text" class="form-control count-input" placeholder="Name on card" required>
+                            </div>
+                        </div>
+
+                        <!-- UPI Payment Section -->
+                        <div class="tab-pane fade" id="pills-upi" role="tabpanel">
+                            <div class="mb-4">
+                                <label class="form-label small text-muted">UPI ID</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0"><i class="fas fa-at"></i></span>
+                                    <input type="text" class="form-control border-start-0 upi-input" placeholder="username@bank" required disabled>
+                                </div>
+                                <small class="text-muted" style="font-size: 11px;">e.g., mobile@upi, name@okicici</small>
+                            </div>
+                            
+                            <div class="text-center mb-3">
+                                <small class="text-muted">Or scan QR code</small>
+                                <div class="mt-2 p-3 border rounded bg-light d-inline-block">
+                                    <i class="fas fa-qrcode fa-4x text-dark"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary py-2" id="payBtn">
+                            <i class="fas fa-lock me-2"></i> Pay ₹{{ pickup.amount }}
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="mt-4 text-center">
+                    <img src="https://img.icons8.com/color/48/000000/visa.png" height="24" class="mx-1" alt="Visa">
+                    <img src="https://img.icons8.com/color/48/000000/mastercard.png" height="24" class="mx-1" alt="Mastercard">
+                    <img src="https://img.icons8.com/color/48/000000/amex.png" height="24" class="mx-1" alt="Amex">
+                    <img src="https://img.icons8.com/color/48/000000/google-pay.png" height="24" class="mx-1" alt="GPay">
+                    <img src="https://img.icons8.com/color/48/000000/phone-pe.png" height="24" class="mx-1" alt="PhonePe">
+                </div>
+            </div>
+            <div class="card-footer bg-light text-center py-3 border-0">
+                <a href="{% url 'user_my_requests' %}" class="text-decoration-none small text-muted">Cancel Payment</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Handle tab switching for required attributes
+    const cardTab = document.getElementById('pills-card-tab');
+    const upiTab = document.getElementById('pills-upi-tab');
+    const cardInputs = document.querySelectorAll('.count-input');
+    const upiInputs = document.querySelectorAll('.upi-input');
+
+    cardTab.addEventListener('shown.bs.tab', function (event) {
+        cardInputs.forEach(input => {
+            input.disabled = false;
+            input.required = true;
+        });
+        upiInputs.forEach(input => {
+            input.disabled = true;
+            input.required = false;
+        });
+    });
+
+    upiTab.addEventListener('shown.bs.tab', function (event) {
+        cardInputs.forEach(input => {
+            input.disabled = true;
+            input.required = false;
+        });
+        upiInputs.forEach(input => {
+            input.disabled = false;
+            input.required = true;
+        });
+    });
+
+    // Simple dummy animation for "processing"
+    document.getElementById('paymentForm').addEventListener('submit', function(e) {
+        var btn = document.getElementById('payBtn');
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Processing...';
+        btn.disabled = true;
+        // Allow form submission to proceed
+    });
+</script>
+{% endblock %}

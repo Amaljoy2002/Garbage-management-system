@@ -1,0 +1,63 @@
+{% extends 'user_panel/user_base.html' %}
+
+{% block page_title %}Request Pickup{% endblock %}
+{% block page_subtitle %}Schedule a new garbage collection{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <form method="POST">
+                    {% csrf_token %}
+                    <h5 class="mb-4" style="font-weight: 600;">Pickup Details</h5>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Select Area *</label>
+                        <select name="area" class="form-control" required>
+                            <option value="">-- Select Your Area --</option>
+                            {% for area in areas %}
+                            <option value="{{ area.id }}">{{ area.name }} ({{ area.city }})</option>
+                            {% endfor %}
+                        </select>
+                        <div class="form-text">Choose the area where the garbage needs to be picked up.</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Waste Type *</label>
+                        <select name="waste_type" class="form-control" required>
+                            <option value="HOUSEHOLD">Household Waste</option>
+                            <option value="RECYCLABLE">Recyclable</option>
+                            <option value="ORGANIC">Organic/Green Waste</option>
+                            <option value="HAZARDOUS">Hazardous</option>
+                            <option value="ELECTRONIC">E-Waste</option>
+                            <option value="BULK">Bulk/Large Items</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Pickup Address *</label>
+                        <textarea name="address" class="form-control" rows="3" required placeholder="Enter complete address">{{ user.address }}</textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">Description (Optional)</label>
+                        <textarea name="description" class="form-control" rows="2" placeholder="Any specific details (e.g., 'Old sofa and 2 bags of electronics')"></textarea>
+                    </div>
+                    
+                    <div class="alert alert-info border-0 bg-light">
+                        <i class="fas fa-info-circle me-2"></i> Your request will be automatically routed to the agency responsible for your selected area.
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary py-3" style="background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); border: none; font-weight: 600;">
+                            Submit Request
+                        </button>
+                        <a href="{% url 'user_dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

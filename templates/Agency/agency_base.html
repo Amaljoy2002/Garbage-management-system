@@ -1,0 +1,370 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Agency Dashboard{% endblock %}</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'assets/images/favicons/apple-touch-icon.png' %}" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'assets/images/favicons/favicon-32x32.png' %}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'assets/vendors/bootstrap/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        ul, li { list-style: none; padding: 0; margin: 0; }
+        body { font-family: 'Inter', sans-serif; background: #f0f2f5; }
+        
+        /* Remove icons/pseudo-elements from generic buttons if requested */
+        .btn-action::before, .btn-action::after, 
+        .btn-sm::before, .btn-sm::after { 
+            content: none !important; 
+        }
+        
+        /* Sidebar */
+        .agency-sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background: linear-gradient(180deg, #0a3d62 0%, #1e3799 100%);
+            padding: 0;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar-brand {
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .sidebar-brand .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #38ada9 0%, #2ecc71 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #fff;
+        }
+        
+        .sidebar-brand .brand-text {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        
+        .sidebar-brand .brand-text span {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.6);
+            margin-top: 2px;
+        }
+        
+        .sidebar-menu { 
+            padding: 20px 0; 
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .menu-label {
+            padding: 10px 25px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.4);
+            font-weight: 600;
+        }
+        
+        .sidebar-menu ul { list-style: none; padding: 0; margin: 0; }
+        
+        .sidebar-menu ul li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 25px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .sidebar-menu ul li a:hover,
+        .sidebar-menu ul li a.active {
+            background: rgba(56, 173, 169, 0.2);
+            color: #38ada9;
+            border-left-color: #38ada9;
+        }
+        
+        .sidebar-menu ul li a i { width: 20px; font-size: 16px; }
+        
+        .sidebar-user {
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+        
+        .sidebar-user .user-info { display: flex; align-items: center; gap: 12px; }
+        
+        .sidebar-user .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #38ada9 0%, #2ecc71 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .sidebar-user .user-details h6 { color: #fff; font-size: 14px; margin: 0; font-weight: 600; }
+        .sidebar-user .user-details span { font-size: 12px; color: rgba(255,255,255,0.5); }
+        
+        /* Main Content */
+        .agency-main { margin-left: 260px; min-height: 100vh; }
+        
+        .agency-topbar {
+            background: #fff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .topbar-left h5 { margin: 0; font-weight: 600; color: #1a1f2e; }
+        .topbar-left p { margin: 0; font-size: 13px; color: #666; }
+        
+        .topbar-right .btn-logout {
+            background: #f8f9fa;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: #666;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .topbar-right .btn-logout:hover { background: #dc3545; color: #fff; }
+        
+        .agency-content { padding: 30px; }
+        
+        /* Cards */
+        .stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .table th {
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+        }
+
+        /* Standard Button Styles */
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 6px !important;
+            gap: 6px;
+            transition: all 0.2s;
+            height: 32px;
+            text-decoration: none;
+            border: 1px solid transparent; /* Ensure border presence for layout */
+        }
+        
+        .btn-action i {
+            font-size: 12px;
+        }
+        
+        /* View Button */
+        .btn-action-view {
+            color: #38ada9;
+            background: rgba(56, 173, 169, 0.1);
+            border-color: rgba(56, 173, 169, 0.2);
+        }
+        .btn-action-view:hover {
+            background: #38ada9;
+            color: #fff;
+            border-color: #38ada9;
+        }
+        
+        /* Edit Button */
+        .btn-action-edit {
+            color: #f39c12;
+            background: rgba(243, 156, 18, 0.1);
+            border-color: rgba(243, 156, 18, 0.2);
+        }
+        .btn-action-edit:hover {
+            background: #f39c12;
+            color: #fff;
+            border-color: #f39c12;
+        }
+        
+        /* Delete Button */
+        .btn-action-delete {
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+            border-color: rgba(231, 76, 60, 0.2);
+        }
+        .btn-action-delete:hover {
+            background: #e74c3c;
+            color: #fff;
+            border-color: #e74c3c;
+        }
+
+        /* Primary Button Standardization */
+        .btn-primary-custom {
+            background-color: #38ada9 !important; 
+            border-color: #38ada9 !important;
+            color: #fff !important;
+            padding: 8px 16px; 
+            font-size: 14px; 
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn-primary-custom:hover {
+            background-color: #2ecc71 !important;
+            border-color: #2ecc71 !important;
+        }
+
+        /* Filter Buttons Group */
+        .filter-group .btn {
+            border-radius: 6px;
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-right: 5px; 
+        }
+        .filter-group .btn-active {
+            background-color: #38ada9;
+            border-color: #38ada9;
+            color: #fff;
+        }
+        
+        /* Table Action Column Alignment */
+        .action-col {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-start; /* Align left or modify as needed */
+        }
+    </style></head>
+<body>
+    <!-- Sidebar -->
+    <aside class="agency-sidebar">
+        <div class="sidebar-brand">
+            <div class="logo-icon"><i class="fas fa-truck"></i></div>
+            <div class="brand-text">
+                {% if agency %}{{ agency.agency_name|truncatechars:15 }}{% else %}Agency Portal{% endif %}
+                <span>Garbage Collection</span>
+            </div>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-label">Main Menu</div>
+            <ul>
+                <li><a href="{% url 'agency_dashboard' %}" class="{% if request.resolver_match.url_name == 'agency_dashboard' %}active{% endif %}"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="{% url 'agency_areas' %}" class="{% if 'areas' in request.path %}active{% endif %}"><i class="fas fa-map-marked-alt"></i> Service Areas</a></li>
+            </ul>
+            
+            <div class="menu-label" style="margin-top: 20px;">Operations</div>
+            <ul>
+                <li><a href="{% url 'agency_workers' %}" class="{% if 'workers' in request.path %}active{% endif %}"><i class="fas fa-users"></i> Workers</a></li>
+                <li><a href="{% url 'agency_pickups' %}" class="{% if 'pickups' in request.path %}active{% endif %}"><i class="fas fa-trash-alt"></i> Pickup Requests</a></li>
+                <li><a href="{% url 'agency_schedule' %}" class="{% if 'schedule' in request.path %}active{% endif %}"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+                <li><a href="{% url 'agency_analytics' %}" class="{% if 'analytics' in request.path %}active{% endif %}"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+                <li><a href="{% url 'agency_feedback_list' %}" class="{% if 'feedback' in request.path %}active{% endif %}"><i class="fas fa-comments"></i> Feedback & Complaints</a></li>
+                <li><a href="{% url 'agency_payments' %}" class="{% if 'payments' in request.path %}active{% endif %}"><i class="fas fa-wallet"></i> Payments</a></li>
+            </ul>
+            
+            <div class="menu-label" style="margin-top: 20px;">Account</div>
+            <ul>
+                <!-- <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li> -->
+                <li><a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <div class="sidebar-user">
+            <div class="user-info">
+                <div class="user-avatar">{{ user.username|slice:":1"|upper }}</div>
+                <div class="user-details">
+                    <h6>{{ user.username }}</h6>
+                    <span>Agency</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="agency-main">
+        <div class="agency-topbar">
+            <div class="topbar-left">
+                <h5>{% block page_title %}Dashboard{% endblock %}</h5>
+                <p>{% block page_subtitle %}Manage your garbage collection operations{% endblock %}</p>
+            </div>
+            <div class="topbar-right">
+                <a href="{% url 'logout' %}" class="btn-logout"><i class="fas fa-sign-out-alt me-2"></i> Logout</a>
+            </div>
+        </div>
+        
+        <div class="agency-content">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}danger{% else %}info{% endif %} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

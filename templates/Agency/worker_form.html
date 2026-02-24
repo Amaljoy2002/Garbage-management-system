@@ -1,0 +1,66 @@
+{% extends 'agency/agency_base.html' %}
+
+{% block page_title %}{% if worker %}Edit Worker{% else %}Add Worker{% endif %}{% endblock %}
+{% block page_subtitle %}{% if worker %}Update worker details{% else %}Add a new team member{% endif %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" name="name" class="form-control" required value="{{ worker.name|default:'' }}" placeholder="Enter worker name">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone *</label>
+                            <input type="text" name="phone" class="form-control" required value="{{ worker.phone|default:'' }}" placeholder="Enter phone number">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" value="{{ worker.email|default:'' }}" placeholder="Enter email address">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">ID Proof Number</label>
+                            <input type="text" name="id_proof" class="form-control" value="{{ worker.id_proof|default:'' }}" placeholder="Aadhar/PAN number">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Assigned Area</label>
+                            <select name="assigned_area" class="form-control">
+                                <option value="">-- Select Area --</option>
+                                {% for area in areas %}
+                                <option value="{{ area.id }}" {% if worker.assigned_area.id == area.id %}selected{% endif %}>{{ area.name }}, {{ area.city }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Status</label>
+                            <select name="is_active" class="form-control">
+                                <option value="1" {% if worker.is_active %}selected{% endif %}>Active</option>
+                                <option value="0" {% if worker and not worker.is_active %}selected{% endif %}>Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Address</label>
+                        <textarea name="address" class="form-control" rows="3" placeholder="Enter address">{{ worker.address|default:'' }}</textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn-primary-custom">
+                            <i class="fas fa-save"></i> {% if worker %}Update{% else %}Add{% endif %} Worker
+                        </button>
+                        <a href="{% url 'agency_workers' %}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'agency/agency_base.html' %}
+
+{% block page_title %}Update Pickup #{{ pickup.id }}{% endblock %}
+{% block page_subtitle %}Schedule or update pickup status{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Status *</label>
+                            <select name="status" class="form-control" required>
+                                <option value="PENDING" {% if pickup.status == 'PENDING' %}selected{% endif %}>Pending</option>
+                                <option value="SCHEDULED" {% if pickup.status == 'SCHEDULED' %}selected{% endif %}>Scheduled</option>
+                                <option value="IN_PROGRESS" {% if pickup.status == 'IN_PROGRESS' %}selected{% endif %}>In Progress</option>
+                                <option value="COMPLETED" {% if pickup.status == 'COMPLETED' %}selected{% endif %} {% if pickup.payment_status != 'PAID' or is_future_pickup %}disabled{% endif %}>Completed {% if pickup.payment_status != 'PAID' %}(Requires Payment){% elif is_future_pickup %}(Time Not Reached){% endif %}</option>
+                                <option value="CANCELLED" {% if pickup.status == 'CANCELLED' %}selected{% endif %}>Cancelled</option>
+                            </select>
+                            {% if pickup.payment_status != 'PAID' %}
+                            <small class="text-danger mt-1 d-block"><i class="fas fa-exclamation-circle"></i> Verify payment to complete pickup.</small>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Assign Worker</label>
+                            <select name="worker" class="form-control">
+                                <option value="">-- Select Worker --</option>
+                                {% for worker in workers %}
+                                <option value="{{ worker.id }}" {% if pickup.worker.id == worker.id %}selected{% endif %}>{{ worker.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Scheduled Date</label>
+                            <input type="date" name="scheduled_date" class="form-control" value="{{ pickup.scheduled_date|date:'Y-m-d' }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Scheduled Time</label>
+                            <input type="time" name="scheduled_time" class="form-control" value="{{ pickup.scheduled_time|time:'H:i' }}">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Collection Amount (₹)</label>
+                            <input type="number" name="amount" class="form-control" step="0.01" value="{{ pickup.amount|default:'' }}" placeholder="Enter amount">
+                            <small class="text-muted">Required for payment processing</small>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Payment Status</label>
+                            <select name="payment_status" class="form-control">
+                                <option value="PENDING" {% if pickup.payment_status == 'PENDING' %}selected{% endif %}>Pending</option>
+                                <option value="PAID" {% if pickup.payment_status == 'PAID' %}selected{% endif %}>Paid</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Notes</label>
+                        <textarea name="notes" class="form-control" rows="3" placeholder="Add notes...">{{ pickup.notes }}</textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn-primary-custom">
+                            <i class="fas fa-save"></i> Update Pickup
+                        </button>
+                        <a href="{% url 'agency_pickup_detail' pickup.id %}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

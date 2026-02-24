@@ -1,0 +1,45 @@
+{% extends 'custom_admin/admin_base.html' %}
+{% block title %}Add Area{% endblock %}
+{% block content %}
+<section style="background: linear-gradient(135deg, #1e2a38 0%, #2c3e50 100%); padding: 25px 0;">
+    <div class="container d-flex justify-content-between align-items-center">
+        <h4 style="color: #fff; margin: 0;">Add Service Area</h4>
+        <a href="{% url 'admin_areas_list' %}" class="btn btn-light btn-sm"><i class="fas fa-arrow-left me-1"></i> Back</a>
+    </div>
+</section>
+<section style="padding: 40px 0;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 2px 15px rgba(0,0,0,0.05);">
+                    <div class="card-body" style="padding: 30px;">
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label">Area Name *</label>
+                                <input type="text" name="name" class="form-control" required placeholder="e.g., Sector 15">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">City *</label>
+                                <input type="text" name="city" class="form-control" required placeholder="e.g., Mumbai">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Pincode</label>
+                                <input type="text" name="pincode" class="form-control" placeholder="e.g., 400001">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Description</label>
+                                <textarea name="description" class="form-control" rows="3" placeholder="Brief description..."></textarea>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-plus me-2"></i> Add Area</button>
+                                <a href="{% url 'admin_areas_list' %}" class="btn btn-outline-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

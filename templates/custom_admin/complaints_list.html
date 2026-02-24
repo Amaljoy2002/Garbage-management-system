@@ -1,0 +1,63 @@
+{% extends 'custom_admin/admin_base.html' %}
+{% block title %}Complaints & Reports{% endblock %}
+{% block content %}
+<section style="background: linear-gradient(135deg, #1e2a38 0%, #2c3e50 100%); padding: 25px 0;">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div><h4 style="color: #fff; margin: 0;">Complaints & Reports</h4><p style="color: rgba(255,255,255,0.7); margin: 0;">Manage user grievances and system reports</p></div>
+    </div>
+</section>
+<section style="padding: 40px 0;">
+    <div class="container">
+        {% if messages %}{% for message in messages %}<div class="alert alert-success">{{ message }}</div>{% endfor %}{% endif %}
+        <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 2px 15px rgba(0,0,0,0.05);">
+            <div class="card-body" style="padding: 30px;">
+                <div class="row mb-3">
+                    <div class="col-md-6"><h5 class="card-title">All Tickets</h5></div>
+                    <div class="col-md-6 text-end">
+                        <div class="btn-group" role="group">
+                            <a href="?status=all" class="btn btn-outline-secondary btn-sm {% if status_filter == 'all' %}active{% endif %}">All</a>
+                            <a href="?status=pending" class="btn btn-outline-warning btn-sm {% if status_filter == 'pending' %}active{% endif %}">Pending</a>
+                            <a href="?status=resolved" class="btn btn-outline-success btn-sm {% if status_filter == 'resolved' %}active{% endif %}">Resolved</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead style="background: #f8f9fa;">
+                            <tr>
+                                <th style="padding: 15px;">ID</th>
+                                <th>Subject</th>
+                                <th>User</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th class="text-end" style="padding-right: 25px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for complaint in complaints %}
+                            <tr>
+                                <td style="padding: 15px;"><strong>#{{ complaint.id }}</strong></td>
+                                <td>{{ complaint.subject|truncatechars:30 }}</td>
+                                <td>{{ complaint.user.username }}</td>
+                                <td>
+                                    {% if complaint.status == 'PENDING' %}<span class="badge bg-warning text-dark">Pending</span>
+                                    {% elif complaint.status == 'IN_PROGRESS' %}<span class="badge bg-info">In Progress</span>
+                                    {% elif complaint.status == 'RESOLVED' %}<span class="badge bg-success">Resolved</span>
+                                    {% else %}<span class="badge bg-danger">Rejected</span>{% endif %}
+                                </td>
+                                <td>{{ complaint.created_at|date:"M d, Y" }}</td>
+                                <td class="text-end" style="padding-right: 25px;">
+                                    <a href="{% url 'admin_resolve_complaint' complaint.id %}" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-reply me-1"></i> View & Respond
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}<tr><td colspan="6" class="text-center py-5">No complaints found.</td></tr>{% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

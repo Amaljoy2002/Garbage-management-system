@@ -1,0 +1,63 @@
+{% extends 'custom_admin/admin_base.html' %}
+
+{% block page_title %}Worker Management{% endblock %}
+{% block page_subtitle %}List of all workers across agencies{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h6 style="font-weight: 600; color: #1a1f2e; margin: 0;">
+                <i class="fas fa-hard-hat me-2" style="color: #7cba27;"></i> All Workers
+            </h6>
+        </div>
+        
+        {% if workers %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead style="background: #f8f9fa;">
+                    <tr>
+                        <th style="padding: 15px;">Name</th>
+                        <th>Agency</th>
+                        <th>Phone</th>
+                        <th>Assigned Area</th>
+                        <th>Tasks</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for worker in workers %}
+                    <tr>
+                        <td style="padding: 15px;">
+                            <strong>{{ worker.name }}</strong><br>
+                            <small class="text-muted">{{ worker.email|default:"-" }}</small>
+                        </td>
+                        <td>{{ worker.agency.agency_name }}</td>
+                        <td>{{ worker.phone }}</td>
+                        <td>{{ worker.assigned_area.name|default:"Not Assigned" }}</td>
+                        <td>
+                            <span class="badge bg-success" title="Completed">{{ worker.completed_count }}</span>
+                            <span class="badge bg-warning text-dark" title="Pending">{{ worker.pending_count }}</span>
+                        </td>
+                        <td>
+                            {% if worker.is_active %}
+                            <span class="badge bg-success">Active</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Inactive</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-users fa-4x text-muted mb-3"></i>
+            <h5 class="text-muted">No Workers Found</h5>
+            <p class="text-muted">No workers registered in the system yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

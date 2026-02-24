@@ -1,0 +1,226 @@
+{% extends 'agency/agency_base.html' %}
+
+{% block page_title %}Analytics{% endblock %}
+{% block page_subtitle %}Performance overview and insights{% endblock %}
+
+{% block content %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h4 class="fw-bold text-dark mb-1">Analytics Overview</h4>
+                <p class="text-muted mb-0">Monitor performance metrics and revenue streams.</p>
+            </div>
+            <!-- <button class="btn btn-light border shadow-sm">
+                <i class="fas fa-download me-2"></i> Export Report
+            </button> -->
+        </div>
+    </div>
+</div>
+
+{% for data in analytics_data %}
+<div class="card border-0 shadow-sm mb-5" style="border-radius: 16px; overflow: hidden;">
+    <!-- Area Header -->
+    <div class="card-header border-0 py-4 px-4 bg-white">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div class="d-flex align-items-center">
+                <div class="rounded-circle bg-primary bg-opacity-10 p-3 me-3 text-primary">
+                    <i class="fas fa-map-marked-alt fa-lg"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0 text-dark">{{ data.area.name }}</h5>
+                    <small class="text-muted">{{ data.area.city }} • ID: # {{ data.area.id }}</small>
+                </div>
+            </div>
+            <div class="card bg-primary text-white border-0 shadow-sm" style="background: linear-gradient(135deg, #38ada9 0%, #1abc9c 100%); min-width: 200px;">
+                <div class="card-body py-2 px-3">
+                    <small class="text-white-50 text-uppercase fw-bold" style="font-size: 0.7rem;">Total Revenue</small>
+                    <h3 class="mb-0 fw-bold">₹{{ data.total_revenue }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-4 bg-light bg-opacity-50">
+        <div class="row g-4">
+            <!-- Left: Request Status Distribution (Donut Chart) -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 12px;">
+                    <div class="card-body">
+                        <h6 class="text-uppercase text-muted fw-bold mb-4 small">Request Status</h6>
+                        <div class="position-relative" style="height: 250px;">
+                            <canvas id="statusChart-{{ data.area.id }}"></canvas>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <h2 class="fw-bold mb-0">{{ data.total_pickups }}</h2>
+                            <p class="text-muted small">Total Requests</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Worker Performance (Bar Chart) -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 12px;">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h6 class="text-uppercase text-muted fw-bold small mb-0">Worker Performance</h6>
+                        </div>
+                        {% if data.worker_stats %}
+                        <div style="height: 320px;">
+                            <canvas id="workerChart-{{ data.area.id }}"></canvas>
+                        </div>
+                        {% else %}
+                        <div class="d-flex align-items-center justify-content-center h-100 flex-column text-muted">
+                            <i class="fas fa-user-slash fa-2x mb-2 opacity-50"></i>
+                            <p class="small">No worker data available.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% empty %}
+<div class="text-center py-5">
+    <div class="mb-4">
+        <div class="bg-light rounded-circle d-inline-flex p-4">
+            <i class="fas fa-chart-bar text-muted fa-3x opacity-25"></i>
+        </div>
+    </div>
+    <h5 class="text-muted fw-normal">No Analytics Data Available</h5>
+    <p class="text-muted small">Once you get assigned areas and start pickups, insights will appear here.</p>
+</div>
+{% endfor %}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Global defaults if needed
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#666';
+
+        {% for data in analytics_data %}
+        // ==========================================
+        // AREA: {{ data.area.name|escapejs }} (ID: {{ data.area.id }})
+        // ==========================================
+
+        // 1. Status Chart (Donut)
+        // -----------------------
+        const ctxStatus{{ data.area.id }} = document.getElementById('statusChart-{{ data.area.id }}');
+        if (ctxStatus{{ data.area.id }}) {
+            new Chart(ctxStatus{{ data.area.id }}.getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Completed', 'Pending'],
+                    datasets: [{
+                        data: [{{ data.completed_count|default:0 }}, {{ data.pending_count|default:0 }}],
+                        backgroundColor: ['#2ecc71', '#f1c40f'],
+                        hoverBackgroundColor: ['#27ae60', '#f39c12'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { usePointStyle: true, padding: 20 }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    let value = context.parsed || 0;
+                                    let total = context.chart._metasets[context.datasetIndex].total;
+                                    let percentage = Math.round((value / total) * 100) + '%';
+                                    return label + ': ' + value + ' (' + percentage + ')';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 2. Worker Chart (Horizontal Bar)
+        // --------------------------------
+        {% if data.worker_stats %}
+        const ctxWorker{{ data.area.id }} = document.getElementById('workerChart-{{ data.area.id }}');
+        if (ctxWorker{{ data.area.id }}) {
+            // Data Injection
+            const workerNames_{{ data.area.id }} = [{% for w in data.worker_stats %}"{{ w.name|escapejs }}"{% if not forloop.last %},{% endif %}{% endfor %}];
+            const completedData_{{ data.area.id }} = [{% for w in data.worker_stats %}{{ w.completed|default:0 }}{% if not forloop.last %},{% endif %}{% endfor %}];
+            const pendingData_{{ data.area.id }} = [{% for w in data.worker_stats %}{{ w.pending|default:0 }}{% if not forloop.last %},{% endif %}{% endfor %}];
+
+            new Chart(ctxWorker{{ data.area.id }}.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: workerNames_{{ data.area.id }},
+                    datasets: [
+                        {
+                            label: 'Completed',
+                            data: completedData_{{ data.area.id }},
+                            backgroundColor: '#2ecc71',
+                            borderRadius: 4,
+                            barPercentage: 0.6,
+                        },
+                        {
+                            label: 'Pending',
+                            data: pendingData_{{ data.area.id }},
+                            backgroundColor: '#f1c40f',
+                            borderRadius: 4,
+                            barPercentage: 0.6,
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            align: 'end',
+                            labels: { usePointStyle: true }
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                            titleColor: '#1a1f2e',
+                            bodyColor: '#666',
+                            borderColor: '#e5e7eb',
+                            borderWidth: 1,
+                            padding: 10,
+                            titleFont: { size: 13, weight: 'bold' }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            stacked: true,
+                            grid: { display: false },
+                            ticks: { precision: 0 }
+                        },
+                        y: {
+                            stacked: true,
+                            grid: { borderDash: [2, 4], color: '#f0f0f0' },
+                            ticks: { font: { weight: 500 } }
+                        }
+                    }
+                }
+            });
+        }
+        {% endif %}
+
+        {% endfor %}
+    });
+</script>
+
+{% endblock %}

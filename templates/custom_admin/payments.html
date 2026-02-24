@@ -1,0 +1,56 @@
+{% extends 'custom_admin/admin_base.html' %}
+
+{% block page_title %}Payment Reports{% endblock %}
+{% block page_subtitle %}View and track all user payments across agencies{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h6 style="font-weight: 600; color: #1a1f2e; margin: 0;">
+                <i class="fas fa-file-invoice-dollar me-2" style="color: #7cba27;"></i> Payment History
+            </h6>
+        </div>
+        
+        {% if payments %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead style="background: #f8f9fa;">
+                    <tr>
+                        <th style="padding: 15px;">Date</th>
+                        <th>User</th>
+                        <th>Agency</th>
+                        <th>Pickup ID</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for payment in payments %}
+                    <tr>
+                        <td style="padding: 15px;">{{ payment.updated_at|date:"M d, Y" }}</td>
+                        <td>
+                            <strong>{{ payment.user.full_name|default:payment.user.username }}</strong><br>
+                            <small class="text-muted">{{ payment.user.email }}</small>
+                        </td>
+                        <td>{{ payment.agency.agency_name|default:"-" }}</td>
+                        <td>#{{ payment.id }}</td>
+                        <td><strong>₹{{ payment.amount }}</strong></td>
+                        <td>
+                           <span class="badge bg-success">Paid</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-money-bill-wave fa-4x text-muted mb-3"></i>
+            <h5 class="text-muted">No Payments found</h5>
+            <p class="text-muted">No paid transactions recorded yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,191 @@
+{% extends 'custom_admin/admin_base.html' %}
+
+{% block page_title %}Performance Analytics{% endblock %}
+{% block page_subtitle %}System-wide performance metrics and agency reports{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h6 class="text-muted mb-2">Total System Revenue</h6>
+            <h2 style="color: #7cba27;">₹{{ total_revenue|default:0 }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h6 class="text-muted mb-2">Total Completed Pickups</h6>
+            <h2>{{ total_completed }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h6 class="text-muted mb-2">Active Agencies</h6>
+            <h2>{{ active_agencies_count }}</h2>
+        </div>
+    </div>
+</div>
+
+
+<!-- Charts Section -->
+<div class="row mb-4">
+    <!-- Agency Performance Chart -->
+    <div class="col-lg-6 mb-4 mb-lg-0">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <h6 class="card-title mb-4" style="font-weight: 600; color: #1a1f2e;">Agency Performance (Completed Pickups)</h6>
+                <div style="height: 300px; position: relative;">
+                    <canvas id="agencyChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pickup Status Chart -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <h6 class="card-title mb-4" style="font-weight: 600; color: #1a1f2e;">Global Status Overview</h6>
+                <div style="height: 300px; position: relative;">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <!-- Monthly Trend Chart -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body p-4">
+                <h6 class="card-title mb-4" style="font-weight: 600; color: #1a1f2e;">System-Wide Monthly Activity (Last 6 Months)</h6>
+                <div style="height: 350px;">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Existing Table Section -->
+<div class="card">
+    <div class="card-body p-4">
+        <h6 style="font-weight: 600; color: #1a1f2e; margin-bottom: 20px;">
+            <i class="fas fa-chart-line me-2" style="color: #7cba27;"></i> Agency Performance Table
+        </h6>
+        
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead style="background: #f8f9fa;">
+                    <tr>
+                        <th style="padding: 15px;">Agency Name</th>
+                        <th class="text-center">Total Pickups</th>
+                        <th class="text-center">Completed</th>
+                        <th class="text-center">Pending</th>
+                        <th class="text-end">Revenue Generated</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for agency in agency_performance %}
+                    <tr>
+                        <td style="padding: 15px;"><strong>{{ agency.agency_name }}</strong></td>
+                        <td class="text-center">{{ agency.total_pickups }}</td>
+                        <td class="text-center"><span class="badge bg-success">{{ agency.completed_pickups }}</span></td>
+                        <td class="text-center"><span class="badge bg-warning text-dark">{{ agency.pending_pickups }}</span></td>
+                        <td class="text-end"><strong>₹{{ agency.revenue }}</strong></td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4">No agencies found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Common Chart Options
+    const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } }
+        }
+    };
+
+    // 1. Agency Performance Chart (Bar - Completed by Agency)
+    const ctxAgency = document.getElementById('agencyChart').getContext('2d');
+    new Chart(ctxAgency, {
+        type: 'bar',
+        data: {
+            labels: {{ agency_labels|safe }},
+            datasets: [{
+                label: 'Completed Pickups',
+                data: {{ agency_completed|safe }},
+                backgroundColor: '#7cba27',
+                borderRadius: 4,
+                barThickness: 40
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true, grid: { borderDash: [2, 4] }, ticks: { precision: 0 } },
+                x: { grid: { display: false } }
+            },
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    // 2. Global Status Chart (Pie)
+    const ctxStatus = document.getElementById('statusChart').getContext('2d');
+    new Chart(ctxStatus, {
+        type: 'pie',
+        data: {
+            labels: {{ status_labels|safe }},
+            datasets: [{
+                data: {{ status_data|safe }},
+                backgroundColor: [
+                    '#f1c40f', '#3498db', '#e67e22', '#2ecc71', '#e74c3c'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: commonOptions
+    });
+
+    // 3. Trend Chart (Line)
+    const ctxTrend = document.getElementById('trendChart').getContext('2d');
+    new Chart(ctxTrend, {
+        type: 'line',
+        data: {
+            labels: {{ monthly_labels|safe }},
+            datasets: [{
+                label: 'Total Pickups',
+                data: {{ monthly_data|safe }},
+                borderColor: '#2c3e50',
+                backgroundColor: 'rgba(44, 62, 80, 0.1)',
+                tension: 0.4,
+                fill: true,
+                pointRadius: 4,
+                pointHoverRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true, grid: { borderDash: [2, 4] }, ticks: { precision: 0 } },
+                x: { grid: { display: false } }
+            },
+            plugins: { legend: { display: false } }
+        }
+    });
+</script>
+{% endblock %}
+

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} Contact || Wostin || Wostin HTML Template For Business {% endblock %}
+
+{% block content %}
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header-bg" style="background-image: url({% static 'assets/images/backgrounds/page-header-bg.jpg' %})">
+    </div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><span>/</span></li>
+                <li>Contact</li>
+            </ul>
+            <h2>Contact Us</h2>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<!--Contact Page Start-->
+<section class="contact-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-4 col-lg-4">
+                <div class="contact-page__left">
+                    <div class="section-title text-left">
+                        <span class="section-title__tagline">Contact with Us</span>
+                        <h2 class="section-title__title">Do You Have Any Questions?</h2>
+                    </div>
+                    <p class="contact-page__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                        eiusmod tempor incididunt ut labore.</p>
+                    <ul class="list-unstyled contact-page__contact-list">
+                        <li>
+                            <div class="icon">
+                                <span class="icon-email"></span>
+                            </div>
+                            <div class="content">
+                                <p>Send Email</p>
+                                <h4><a href="mailto:needhelp@wostin.com">needhelp@wostin.com</a></h4>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <span class="icon-telephone"></span>
+                            </div>
+                            <div class="content">
+                                <p>Call Anytime</p>
+                                <h4><a href="tel:926668880000">92 666 888 0000</a></h4>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <span class="icon-pin"></span>
+                            </div>
+                            <div class="content">
+                                <p>Visit Office</p>
+                                <h4>880 Broklyn Road Street, USA</h4>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xl-8 col-lg-8">
+                <div class="contact-page__right">
+                    <form action="#" class="comment-one__form contact-form-validated" novalidate="novalidate">
+                        <div class="row">
+                            <div class="col-xl-6">
+                                <div class="comment-form__input-box">
+                                    <input type="text" placeholder="Your Name" name="name">
+                                </div>
+                            </div>
+                            <div class="col-xl-6">
+                                <div class="comment-form__input-box">
+                                    <input type="email" placeholder="Email Address" name="email">
+                                </div>
+                            </div>
+                            <div class="col-xl-6">
+                                <div class="comment-form__input-box">
+                                    <input type="text" placeholder="Phone Number" name="phone">
+                                </div>
+                            </div>
+                            <div class="col-xl-6">
+                                <div class="comment-form__input-box">
+                                    <input type="text" placeholder="Subject" name="subject">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xl-12">
+                                <div class="comment-form__input-box text-message-box">
+                                    <textarea name="message" placeholder="Write a Message"></textarea>
+                                </div>
+                                <div class="comment-form__btn-box">
+                                    <button type="submit" class="thm-btn comment-form__btn">Send a Message</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--Contact Page End-->
+
+<!--Google Map Start-->
+<!-- <section class="google-map">
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4562.753041141002!2d-118.80123790098536!3d34.152323469614075!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80e82469c2162619%3A0xba03efb7998eef6d!2sCostco+Wholesale!5e0!3m2!1sbn!2sbd!4v1562518641290!5m2!1sbn!2sbd"
+        class="google-map__one" allowfullscreen></iframe>
+
+</section> -->
+<!--Google Map End-->
+{% endblock %}

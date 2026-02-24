@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login || Smart Garbage Management{% endblock %}
+
+{% block content %}
+<style>
+    .page-header {
+        padding-top: 120px !important;
+        padding-bottom: 60px !important;
+    }
+    .page-header__inner {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+</style>
+<section class="page-header">
+    <div class="page-header-bg" style="background-image: url({% static 'assets/images/backgrounds/page-header-bg.jpg' %})"></div>
+    <div class="container">
+        <div class="page-header__inner">
+
+            <h2>Login</h2>
+        </div>
+    </div>
+</section>
+
+<section class="login-page" style="padding: 80px 0;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-6 col-lg-7 col-md-9">
+                <div class="login-box" style="background: #fff; padding: 50px; border-radius: 10px; box-shadow: 0 10px 60px rgba(0,0,0,0.1);">
+                    <div class="section-title text-center" style="margin-bottom: 40px;">
+                        <span class="section-title__tagline">Welcome Back</span>
+                        <h2 class="section-title__title">Login to Your Account</h2>
+                    </div>
+                    
+                    {% if error %}
+                    <div class="alert alert-danger" role="alert">{{ error }}</div>
+                    {% endif %}
+                    
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-info" role="alert">{{ message }}</div>
+                    {% endfor %}
+                    {% endif %}
+                    
+                    <form action="{% url 'login' %}" method="POST" class="login-form">
+                        {% csrf_token %}
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label for="username" style="font-weight: 600; margin-bottom: 8px; display: block;">Username or Email</label>
+                            <input type="text" id="username" name="username" class="form-control" placeholder="Enter your username or email" required style="height: 55px; border: 1px solid #e1e1e1; border-radius: 5px; padding: 0 20px;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label for="password" style="font-weight: 600; margin-bottom: 8px; display: block;">Password</label>
+                            <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required style="height: 55px; border: 1px solid #e1e1e1; border-radius: 5px; padding: 0 20px;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 30px;">
+                            <button type="submit" class="thm-btn" style="width: 100%; height: 55px;">Login</button>
+                        </div>
+                        <div class="text-center">
+                            <p>Don't have an account? <a href="{% url 'register' %}" style="color: #7cba27; font-weight: 600;">Register Here</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block footer %}{% endblock %}

@@ -1,0 +1,394 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+        <!--Main Slider Start-->
+        <section class="main-slider main-slider-three">
+            <div class="swiper-container thm-swiper__slider" data-swiper-options='{"slidesPerView": 1, "loop": false,
+                "effect": "fade",
+                "pagination": {
+                "el": "#main-slider-pagination",
+                "type": "bullets",
+                "clickable": true
+                },
+                "navigation": {
+                "nextEl": "#main-slider__swiper-button-next",
+                "prevEl": "#main-slider__swiper-button-prev"
+                },
+                "autoplay": {
+                "delay": 5000
+                }}'>
+                <div class="swiper-wrapper">
+
+                    <div class="swiper-slide">
+                        <div class="main-slider-three-bg"
+                            style="background-image: url({% static 'assets/images/backgrounds/main-slider-3-bg.jpg' %});">
+                        </div>
+                        <div class="main-slider-three-bg-two"></div>
+                        <div class="main-slider-three-building"><img
+                                src="{% static 'assets/images/resources/main-slider-three-building.jpg' %}" alt=""></div>
+                        <div class="main-slider-three-car"><img src="{% static 'assets/images/resources/main-slider-three-car.png' %}"
+                                alt="" class="float-bob-y"></div>
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-xl-7">
+                                    <div class="main-slider__content">
+                                        <h2>Smart <br> & Intelligent <br> Waste Management</h2>
+                                        <a href="{% url 'login' %}" class="thm-btn">Request a Pickup</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- If we need navigation buttons -->
+
+            </div>
+        </section>
+        <!--Main Slider End-->
+
+        <!--Services Two Start-->
+        <section class="services-two">
+            <div class="container">
+                <div class="section-title text-center">
+                    <span class="section-title__tagline">Our Smart Solutions</span>
+                    <h2 class="section-title__title">Intelligent Waste Services</h2>
+                </div>
+                <div class="row">
+                    <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="100ms">
+                        <!--Services Two Single-->
+                        <div class="services-two__single">
+                            <div class="services-two__content-box">
+                                <div class="services-two__content-bg-box">
+                                    <div class="services-two__content-bg"
+                                        style="background-image: url({% static 'assets/images/backgrounds/services-two-content-bg.jpg' %});">
+                                    </div>
+                                </div>
+                                <div class="services-two__icon">
+                                    <img src="{% static 'assets/images/icon/services-2-icon-1.png' %}" alt="">
+                                </div>
+                                <div class="services-two__content">
+                                    <h3 class="services-two__title"><a href="zero-waste.html">Smart Collection</a></h3>
+                                    <p class="services-two__text">Automated scheduling and real-time tracking of waste collection.</p>
+                                </div>
+                            </div>
+                            <div class="services-two__read-more">
+                                <a href="zero-waste.html">
+                                    <span>Read More</span>
+                                    <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="200ms">
+                        <!--Services Two Single-->
+                        <div class="services-two__single mart-30">
+                            <div class="services-two__content-box">
+                                <div class="services-two__content-bg-box">
+                                    <div class="services-two__content-bg"
+                                        style="background-image: url({% static 'assets/images/backgrounds/services-two-content-bg.jpg' %});">
+                                    </div>
+                                </div>
+                                <div class="services-two__icon">
+                                    <img src="{% static 'assets/images/icon/services-2-icon-2.png' %}" alt="">
+                                </div>
+                                <div class="services-two__content">
+                                    <h3 class="services-two__title"><a href="dumpster-rental.html">Smart Bins</a></h3>
+                                    <p class="services-two__text">IoT-enabled bins that signal availability and fill levels.</p>
+                                </div>
+                            </div>
+                            <div class="services-two__read-more">
+                                <a href="dumpster-rental.html">
+                                    <span>Read More</span>
+                                    <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="300ms">
+                        <!--Services Two Single-->
+                        <div class="services-two__single">
+                            <div class="services-two__content-box">
+                                <div class="services-two__content-bg-box">
+                                    <div class="services-two__content-bg"
+                                        style="background-image: url({% static 'assets/images/backgrounds/services-two-content-bg.jpg' %});">
+                                    </div>
+                                </div>
+                                <div class="services-two__icon">
+                                    <img src="{% static 'assets/images/icon/services-2-icon-3.jpg' %}" alt="">
+                                </div>
+                                <div class="services-two__content">
+                                    <h3 class="services-two__title"><a href="portable-toilet.html">Hazardous Waste</a>
+                                    </h3>
+                                    <p class="services-two__text">Safe and compliant disposal of hazardous materials.</p>
+                                </div>
+                            </div>
+                            <div class="services-two__read-more">
+                                <a href="portable-toilet.html">
+                                    <span>Read More</span>
+                                    <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="400ms">
+                        <!--Services Two Single-->
+                        <div class="services-two__single mart-30">
+                            <div class="services-two__content-box">
+                                <div class="services-two__content-bg-box">
+                                    <div class="services-two__content-bg"
+                                        style="background-image: url({% static 'assets/images/backgrounds/services-two-content-bg.jpg' %});">
+                                    </div>
+                                </div>
+                                <div class="services-two__icon">
+                                    <img src="{% static 'assets/images/icon/services-2-icon-4.jpg' %}" alt="">
+                                </div>
+                                <div class="services-two__content">
+                                    <h3 class="services-two__title"><a href="recylcing-services.html">Recycling
+                                            Service</a></h3>
+                                    <p class="services-two__text">Optimized sorting and processing for maximum recovery.</p>
+                                </div>
+                            </div>
+                            <div class="services-two__read-more">
+                                <a href="recylcing-services.html">
+                                    <span>Read More</span>
+                                    <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Services Two End-->
+
+        <!--Welcome Start-->
+        <section class="welcome">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-6">
+                        <div class="welcome__left">
+                            <div class="welcome__img-box wow slideInLeft" data-wow-delay="100ms"
+                                data-wow-duration="2500ms">
+                                <div class="welcome__img">
+                                    <img src="{% static 'assets/images/resources/welcome-img-1.jpg' %}" alt="">
+                                </div>
+                                <div class="welcome__icon">
+                                    <span class="icon-garbage"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-6">
+                        <div class="welcome__right">
+                            <div class="section-title text-left">
+                                <span class="section-title__tagline">Smart Garbage System</span>
+                                <h2 class="section-title__title">Intelligent Waste Management for Smart Cities</h2>
+                            </div>
+                            <p class="welcome__text-1">Our platform connects citizens, agencies, and administrators to streamline the entire waste lifecycle.</p>
+                            <p class="welcome__text-2">We utilize data-driven insights to optimize collection routes, reduce operational costs, and promote a cleaner, healthier environment.
+                            </p>
+                            <ul class="list-unstyled welcome__bottom">
+                                <li>
+                                    <div class="welcome__count"></div>
+                                    <div class="welcome__content">
+                                        <h3>Smart <br> Technology</h3>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="welcome__count"></div>
+                                    <div class="welcome__content">
+                                        <h3>Community <br> Focused</h3>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Welcome End-->
+
+        <!--Why Choose Two Start-->
+        <section class="why-choose-two">
+            <div class="why-choose-two-bg"
+                style="background-image: url({% static 'assets/images/backgrounds/why-choose-two-bg.jpg' %});"></div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-6">
+                        <div class="why-choose-two__left">
+                            <div class="section-title text-left">
+                                <span class="section-title__tagline">Our Advantage</span>
+                                <h2 class="section-title__title">Technology Driven, Environmentally Conscious</h2>
+                            </div>
+                            <p class="why-choose-two__text">We combine reliability with innovation. Our smart system ensures that every pickup is tracked, and every kilogram of waste is managed responsibly.
+                            </p>
+                            <div class="why-choose-two__founder">
+                                <div class="why-choose-two__founder-img">
+                                    <img src="{% static 'assets/images/resources/why-choose-two-founder-img.jpg' %}" alt="">
+                                </div>
+                                <div class="why-choose-two__founder-content">
+                                    <h3 class="why-choose-two__founder-name">Kevin Martin</h3>
+                                    <p class="why-choose-two__founder-title">CEO - Co Founder</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-6">
+                        <div class="why-choose-two__right">
+                            <ul class="list-unstyled why-choose-two__counter">
+                                <li class="why-choose-two__counter-single wow fadeInUp" data-wow-delay="100ms">
+                                    <div class="why-choose-two__counter-icon">
+                                        <span class="icon-waste"></span>
+                                    </div>
+                                    <div class="why-choose-two__counter-content">
+                                        <h2 class="odometer" data-count="4850">00</h2><span
+                                            class="counter-two__plus">+</span>
+                                        <p class="why-choose-two__counter-text">Tons of Waste Managed </p>
+                                    </div>
+                                </li>
+                                <li class="why-choose-two__counter-single wow fadeInUp" data-wow-delay="200ms">
+                                    <div class="why-choose-two__counter-icon">
+                                        <span class="icon-success"></span>
+                                    </div>
+                                    <div class="why-choose-two__counter-content">
+                                        <h2 class="odometer" data-count="99.9">00</h2><span
+                                            class="counter-two__plus">%</span>
+                                        <p class="why-choose-two__counter-text">Service Reliability</p>
+                                    </div>
+                                </li>
+                                <li class="why-choose-two__counter-single wow fadeInUp" data-wow-delay="300ms">
+                                    <div class="why-choose-two__counter-icon">
+                                        <span class="icon-affection"></span>
+                                    </div>
+                                    <div class="why-choose-two__counter-content">
+                                        <h2 class="odometer" data-count="20660">00</h2><span
+                                            class="counter-two__plus">+</span>
+                                        <p class="why-choose-two__counter-text">Happy Households</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Why Choose Two End-->
+
+        <!--Manage Waste Two Start-->
+        <section class="manage-waste manage-waste-two">
+            <div class="manage-waste-bg-box">
+                <div class="manage-waste-bg jarallax" data-jarallax data-speed="0.2" data-imgPosition="50% 0%"
+                    style="background-image: url({% static 'assets/images/backgrounds/manage-waste-bg.jpg' %});"></div>
+            </div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="manage-waste__inner">
+                            <h3 class="manage-waste__title">Join the Smart Revolution <br> for a Greener Tomorrow</h3>
+                            <div class="manage-waste__btn-box">
+                                <a href="{% url 'login' %}" class="thm-btn manage-waste__btn-1">Request a Pickup</a>
+                                <a href="contact.html" class="thm-btn manage-waste__btn-2">Contact With us</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Manage Waste Two End-->
+
+        <!--Working Process Start-->
+        <section class="working-process">
+            <div class="container">
+                <div class="section-title text-center">
+                    <span class="section-title__tagline">How It Works</span>
+                    <h2 class="section-title__title">Smart Collection Process</h2>
+                </div>
+                <ul class="list-unstyled working-process__box">
+                    <li class="working-process__single">
+                        <div class="working-process__icon">
+                            <span class="icon-garbage-truck"></span>
+                            <div class="working-process__count"></div>
+                            <div class="working-process__shape">
+                                <img src="{% static 'assets/images/shapes/working-process-shape.png' %}" alt="">
+                            </div>
+                            <div class="working-process__-hover-shape">
+                                <img src="{% static 'assets/images/shapes/working-process-hover-shape.jpg' %}" alt="">
+                            </div>
+                            <div class="working-process__bg-box">
+                                <div class="working-process__bg"
+                                    style="background-image: url({% static 'assets/images/backgrounds/working-process-bg.jpg' %});">
+                                </div>
+                            </div>
+                        </div>
+                        <h3 class="working-process__title"><a href="about.html">Request</a></h3>
+                        <p class="working-process__text">User submits a pickup request via the app.
+                        </p>
+                    </li>
+                    <li class="working-process__single">
+                        <div class="working-process__icon">
+                            <span class="icon-garbage"></span>
+                            <div class="working-process__count"></div>
+                            <div class="working-process__shape">
+                                <img src="{% static 'assets/images/shapes/working-process-shape.png' %}" alt="">
+                            </div>
+                            <div class="working-process__-hover-shape">
+                                <img src="{% static 'assets/images/shapes/working-process-hover-shape.jpg' %}" alt="">
+                            </div>
+                            <div class="working-process__bg-box">
+                                <div class="working-process__bg"
+                                    style="background-image: url({% static 'assets/images/backgrounds/working-process-bg.jpg' %});">
+                                </div>
+                            </div>
+                        </div>
+                        <h3 class="working-process__title"><a href="about.html">Routing</a></h3>
+                        <p class="working-process__text">Smart system assigns the nearest agency.
+                        </p>
+                    </li>
+                    <li class="working-process__single">
+                        <div class="working-process__icon">
+                            <span class="icon-processing"></span>
+                            <div class="working-process__count"></div>
+                            <div class="working-process__shape">
+                                <img src="{% static 'assets/images/shapes/working-process-shape.png' %}" alt="">
+                            </div>
+                            <div class="working-process__-hover-shape">
+                                <img src="{% static 'assets/images/shapes/working-process-hover-shape.jpg' %}" alt="">
+                            </div>
+                            <div class="working-process__bg-box">
+                                <div class="working-process__bg"
+                                    style="background-image: url({% static 'assets/images/backgrounds/working-process-bg.jpg' %});">
+                                </div>
+                            </div>
+                        </div>
+                        <h3 class="working-process__title"><a href="about.html">Collection</a></h3>
+                        <p class="working-process__text">Agency collects waste efficiently.
+                        </p>
+                    </li>
+                    <li class="working-process__single">
+                        <div class="working-process__icon">
+                            <span class="icon-garbage-truck"></span>
+                            <div class="working-process__count"></div>
+                            <div class="working-process__shape">
+                                <img src="{% static 'assets/images/shapes/working-process-shape.png' %}" alt="">
+                            </div>
+                            <div class="working-process__-hover-shape">
+                                <img src="{% static 'assets/images/shapes/working-process-hover-shape.jpg' %}" alt="">
+                            </div>
+                            <div class="working-process__bg-box">
+                                <div class="working-process__bg"
+                                    style="background-image: url({% static 'assets/images/backgrounds/working-process-bg.jpg' %});">
+                                </div>
+                            </div>
+                        </div>
+                        <h3 class="working-process__title"><a href="about.html">Disposal</a></h3>
+                        <p class="working-process__text">Waste is processed or recycled properly.
+                        </p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <!--Working Process End-->
+{% endblock %}

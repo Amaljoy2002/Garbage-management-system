@@ -1,0 +1,347 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Admin Dashboard{% endblock %}</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'assets/images/favicons/apple-touch-icon.png' %}" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'assets/images/favicons/favicon-32x32.png' %}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'assets/vendors/bootstrap/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        body { font-family: 'Inter', sans-serif; background: #f0f2f5; }
+        
+        /* Remove icons/pseudo-elements from generic buttons if requested */
+        .btn-action::before, .btn-action::after, 
+        .btn-sm::before, .btn-sm::after { 
+            content: none !important; 
+        }
+        
+        /* Sidebar */
+        .admin-sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background: #1a1f2e;
+            padding: 0;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .sidebar-brand {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .sidebar-brand .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #7cba27 0%, #5a9a1a 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(124, 186, 39, 0.3);
+        }
+        
+        .sidebar-brand .brand-text {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .sidebar-brand .brand-text span {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.5);
+            margin-top: 2px;
+        }
+        
+        .sidebar-menu {
+            padding: 20px 0;
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .menu-label {
+            padding: 0 24px;
+            margin-bottom: 10px;
+            margin-top: 24px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: rgba(255,255,255,0.4);
+            font-weight: 600;
+        }
+        
+        .menu-label:first-child { margin-top: 0; }
+        
+        .sidebar-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-menu ul li {
+            margin-bottom: 4px;
+        }
+        
+        .sidebar-menu ul li a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 24px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .sidebar-menu ul li a:hover,
+        .sidebar-menu ul li a.active {
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+        }
+        
+        .sidebar-menu ul li a.active {
+            background: rgba(124, 186, 39, 0.15);
+            color: #7cba27;
+        }
+        
+        .sidebar-menu ul li a.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #7cba27;
+            border-radius: 0 3px 3px 0;
+        }
+        
+        .sidebar-menu ul li a i {
+            width: 20px;
+            font-size: 16px;
+            text-align: center;
+            opacity: 0.9;
+        }
+        
+        .sidebar-user {
+            padding: 20px 24px;
+            background: rgba(0,0,0,0.2);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .sidebar-user .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .sidebar-user .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .sidebar-user .user-details {
+            overflow: hidden;
+        }
+        
+        .sidebar-user .user-details h6 {
+            color: #fff;
+            font-size: 14px;
+            margin: 0;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .sidebar-user .user-details span {
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+            display: block;
+        }
+        
+        /* Main Content */
+        .admin-main {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+        
+        .admin-topbar {
+            background: #fff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .topbar-left h5 {
+            margin: 0;
+            font-weight: 600;
+            color: #1a1f2e;
+        }
+        
+        .topbar-left p {
+            margin: 0;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .topbar-right .btn-logout {
+            background: #f8f9fa;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: #666;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .topbar-right .btn-logout:hover {
+            background: #dc3545;
+            color: #fff;
+        }
+        
+        .admin-content {
+            padding: 30px;
+        }
+        
+        /* Cards & Components */
+        .stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .table th {
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+            <div class="logo-icon">
+                <i class="fas fa-recycle"></i>
+            </div>
+            <div class="brand-text">
+                EcoAdmin
+                <span>Garbage Management</span>
+            </div>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-label">Main Menu</div>
+            <ul>
+                <li><a href="{% url 'admin_dashboard' %}" class="{% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="{% url 'admin_agencies_list' %}" class="{% if 'agencies' in request.path %}active{% endif %}"><i class="fas fa-building"></i> Agencies</a></li>
+                <li><a href="{% url 'admin_areas_list' %}" class="{% if 'areas' in request.path %}active{% endif %}"><i class="fas fa-map-marked-alt"></i> Service Areas</a></li>
+            </ul>
+            
+            <div class="menu-label" style="margin-top: 20px;">Management</div>
+            <ul>
+                <li><a href="{% url 'admin_users_list' %}" class="{% if 'users' in request.path %}active{% endif %}"><i class="fas fa-users"></i> Users</a></li>
+                <li><a href="{% url 'admin_workers_list' %}" class="{% if 'workers' in request.path %}active{% endif %}"><i class="fas fa-hard-hat"></i> Workers</a></li>
+                <li><a href="{% url 'admin_pickups_list' %}" class="{% if 'pickups' in request.path %}active{% endif %}"><i class="fas fa-clipboard-list"></i> Pickup Requests</a></li>
+                <li><a href="{% url 'admin_feedback_list' %}" class="{% if 'feedback' in request.path %}active{% endif %}"><i class="fas fa-comments"></i> Feedback & Complaints</a></li>
+            </ul>
+            
+            <div class="menu-label" style="margin-top: 20px;">Reports & Analytics</div>
+            <ul>
+                <li><a href="{% url 'admin_payments_list' %}" class="{% if 'payments' in request.path %}active{% endif %}"><i class="fas fa-file-invoice-dollar"></i> Payment Reports</a></li>
+                <li><a href="{% url 'admin_performance' %}" class="{% if 'performance' in request.path %}active{% endif %}"><i class="fas fa-chart-line"></i> Performance</a></li>
+            </ul>
+            
+            <div class="menu-label" style="margin-top: 20px;">Settings</div>
+            <ul>
+                <!-- <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li> -->
+                <li><a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <div class="sidebar-user">
+            <div class="user-info">
+                <div class="user-avatar">{{ user.username|slice:":1"|upper }}</div>
+                <div class="user-details">
+                    <h6>{{ user.username }}</h6>
+                    <span>{{ user.role }}</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="admin-main">
+        <div class="admin-topbar">
+            <div class="topbar-left">
+                <h5>{% block page_title %}Dashboard{% endblock %}</h5>
+                <p>{% block page_subtitle %}Welcome back, {{ user.username }}!{% endblock %}</p>
+            </div>
+            <div class="topbar-right">
+                <a href="{% url 'logout' %}" class="btn-logout">
+                    <i class="fas fa-sign-out-alt me-2"></i> Logout
+                </a>
+            </div>
+        </div>
+        
+        <div class="admin-content">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
